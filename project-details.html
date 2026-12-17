@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details | Student Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="project-details">
+        <h1 id="projectTitle">Project Details</h1>
+
+        <p id="projectDescription"></p>
+
+        <h3>Technologies Required</h3>
+        <p id="projectTechnologies"></p>
+
+        <h3>Project Overview</h3>
+        <p id="projectOverview"></p>
+
+        <a href="projects.html" class="project-button">
+            Back to Projects
+        </a>
+    </section>
+
+    <script>
+        const projects = {
+            portfolio: {
+                title: "Student Portfolio",
+                description: "A personal website to showcase your skills, projects and achievements.",
+                technologies: "HTML, CSS, JavaScript",
+                overview: "Create a professional portfolio with an introduction, skills, project details and contact information."
+            },
+            water: {
+                title: "Smart Water Level Indicator",
+                description: "An IoT system that monitors water levels using sensors.",
+                technologies: "Arduino, Water Level Sensor, LEDs",
+                overview: "The sensor detects the water level in a tank and indicates the level using LEDs."
+            },
+            cloud: {
+                title: "Cloud Storage System",
+                description: "A simple application demonstrating file storage.",
+                technologies: "Cloud Computing, HTML, CSS, JavaScript",
+                overview: "Understand how files can be uploaded, stored and accessed through a cloud-based system."
+            }
+        };
+
+        const selectedProject = new URLSearchParams(
+            window.location.search
+        ).get("project");
+
+        const project = projects[selectedProject];
+
+        if (project) {
+            document.getElementById("projectTitle").textContent = project.title;
+            document.getElementById("projectDescription").textContent = project.description;
+            document.getElementById("projectTechnologies").textContent = project.technologies;
+            document.getElementById("projectOverview").textContent = project.overview;
+        } else {
+            document.getElementById("projectTitle").textContent = "Project Not Found";
+            document.getElementById("projectDescription").textContent = "Please return to the projects page.";
+        }
+    </script>
+
+</body>
+</html>

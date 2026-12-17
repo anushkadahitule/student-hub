@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skills - Student Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+    <div class="logo">Student Hub</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="internships.html">Internships</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+    </div>
+</nav>
+
+
+    <!-- Skills Section -->
+
+    <section class="skills">
+
+        <h1>Learn Valuable Skills</h1>
+
+        <p class="intro">
+            Develop the technical skills that can help you
+            build projects and prepare for internships.
+        </p>
+
+
+        <div class="skill-cards">
+
+            <div class="skill-card">
+                <h2>🌐 Web Development</h2>
+
+                <p>
+                    Learn how websites are created and designed.
+                </p>
+
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+
+
+            <div class="skill-card">
+                <h2>☕ Java Programming</h2>
+
+                <p>
+                    Learn programming fundamentals and object-oriented programming.
+                </p>
+
+                <ul>
+                    <li>Java Basics</li>
+                    <li>OOP</li>
+                    <li>Data Structures</li>
+                </ul>
+            </div>
+
+
+            <div class="skill-card">
+                <h2>🐍 Python</h2>
+
+                <p>
+                    Learn Python for programming, automation and AI.
+                </p>
+
+                <ul>
+                    <li>Python Basics</li>
+                    <li>Libraries</li>
+                    <li>AI & ML</li>
+                </ul>
+            </div>
+
+
+            <div class="skill-card">
+                <h2>☁️ Cloud Computing</h2>
+
+                <p>
+                    Understand cloud platforms and modern infrastructure.
+                </p>
+
+                <ul>
+                    <li>Cloud Basics</li>
+                    <li>Virtualization</li>
+                    <li>Cloud Services</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- AI Skill Gap Analyzer -->
+
+<section class="skill-gap">
+
+    <h2>Skill Gap Analyzer</h2>
+
+    <label for="currentSkills">Enter Your Skills:</label>
+
+    <input
+        type="text"
+        id="currentSkills"
+        placeholder="Enter skills separated by commas"
+    >
+
+    <button type="button" id="loadMySkills">
+        Use My Saved Skills
+    </button>
+
+    <label for="targetRole">Select Your Target Role:</label>
+
+    <select id="targetRole">
+        <option value="">Select Target Role</option>
+        <option value="Frontend Developer">Frontend Developer</option>
+        <option value="Java Developer">Java Developer</option>
+        <option value="AI/ML Engineer">AI/ML Engineer</option>
+        <option value="Cloud Engineer">Cloud Engineer</option>
+    </select>
+
+    <button type="button" id="analyzeSkills">
+        Analyze Skills
+    </button>
+
+    <div id="skillGapResult"></div>
+
+</section>    <!-- Footer -->
+
+    <footer>
+
+        <h3>Student Hub</h3>
+
+        <p>Learn. Build. Grow.</p>
+
+        <p class="copyright">
+            © 2026 Student Hub. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

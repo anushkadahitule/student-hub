@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Exam Seating System - Student Hub</title>
+<link rel="stylesheet" href="style.css">
+   <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+        <div class="logo">Student Hub</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="internships.html">Internships</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.html">Resume</a>
+        </div>
+    </nav>
+
+
+    <!-- Project Details -->
+
+    <section class="project-details">
+
+        <div class="project-details-icon">🤖</div>
+
+        <h1>AI Exam Seating System</h1>
+
+        <p class="project-intro">
+            An intelligent system that automatically creates
+            exam seating arrangements while reducing conflicts
+            between students.
+        </p>
+
+
+        <div class="project-info">
+
+            <div class="info-box">
+                <h2>🎯 Objective</h2>
+
+                <p>
+                    Generate an organized examination seating
+                    arrangement using artificial intelligence
+                    concepts.
+                </p>
+            </div>
+
+
+            <div class="info-box">
+                <h2>🛠️ Technologies</h2>
+
+                <p>
+                    Python, Artificial Intelligence and
+                    basic search algorithms.
+                </p>
+            </div>
+
+
+            <div class="info-box">
+                <h2>⚙️ How It Works</h2>
+
+                <p>
+                    The system takes student and classroom
+                    information and generates a suitable
+                    seating arrangement based on given constraints.
+                </p>
+            </div>
+
+
+            <div class="info-box">
+                <h2>🚀 Future Improvements</h2>
+
+                <p>
+                    Add a graphical interface, automatic
+                    classroom allocation and downloadable
+                    seating charts.
+                </p>
+            </div>
+
+        </div>
+
+
+        <a href="projects.html" class="back-button">
+            ← Back to Projects
+        </a>
+
+    </section>
+
+<!-- AI Exam Seating Arrangement -->
+
+<section class="seating-section">
+
+    <h1>AI Exam Seating Arrangement</h1>
+
+    <p class="intro">
+        Enter the examination details below to generate
+        an optimized seating arrangement.
+    </p>
+
+    <div class="seating-form">
+
+        <label for="studentCount">
+            Number of Students
+        </label>
+
+        <input
+            type="number"
+            id="studentCount"
+            placeholder="Example: 60"
+            min="1"
+        >
+
+        <label for="classroomCount">
+            Number of Classrooms
+        </label>
+
+        <input
+            type="number"
+            id="classroomCount"
+            placeholder="Example: 3"
+            min="1"
+        >
+
+        <label for="seatsPerClassroom">
+            Seats Per Classroom
+        </label>
+
+        <input
+            type="number"
+            id="seatsPerClassroom"
+            placeholder="Example: 25"
+            min="1"
+        >
+
+        <label for="startingRoll">
+            Starting Roll Number
+        </label>
+
+        <input
+            type="number"
+            id="startingRoll"
+            placeholder="Example: 101"
+            min="1"
+        >
+
+        <button
+            type="button"
+            id="generateSeating">
+            Generate Seating Arrangement
+        </button>
+
+    </div>
+
+    <div id="seatingResult"></div>
+
+</section>
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>Student Hub</h3>
+
+        <p>Learn. Build. Grow.</p>
+
+        <p class="copyright">
+            © 2026 Student Hub. All rights reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

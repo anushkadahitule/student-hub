@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applications - Student Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">Student Hub</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="internships.html">Internships</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.html">Resume</a>
+            <a href="applications.html">Admin</a>
+        </div>
+
+    </nav>
+
+
+    <section class="applications-section">
+
+        <h1>Submitted Applications</h1>
+
+        <p class="intro">
+            View internship applications submitted through Student Hub.
+        </p>
+
+        <div id="applicationsList"></div>
+
+    </section>
+
+
+    <footer>
+
+        <h3>Student Hub</h3>
+
+        <p>Learn. Build. Grow.</p>
+
+        <p class="copyright">
+            © 2026 Student Hub. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script>
+
+       
+const applicationsList = document.getElementById("applicationsList");
+
+async function loadApplications() {
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/applications"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch applications");
+        }
+
+        const applications = await response.json();
+
+        applicationsList.innerHTML = "";
+
+        if (applications.length === 0) {
+
+            applicationsList.textContent =
+                "No applications submitted yet.";
+
+            return;
+        }
+
+        applications.forEach(function (application) {
+
+            const card = document.createElement("div");
+            card.className = "application-card";
+
+            const title = document.createElement("h2");
+            title.textContent = application.name;
+
+            card.appendChild(title);
+
+            const details = [
+                ["Email:", application.email],
+                ["Internship:", application.internship],
+                ["College:", application.college],
+                ["Skills:", application.skills],
+                ["Why should we select you?", application.message],
+                ["Status:", application.status]
+            ];
+
+            details.forEach(function (detail) {
+
+                const paragraph = document.createElement("p");
+                const strong = document.createElement("strong");
+
+                strong.textContent = detail[0] + " ";
+
+                paragraph.appendChild(strong);
+                paragraph.appendChild(
+                    document.createTextNode(detail[1] || "")
+                );
+
+                card.appendChild(paragraph);
+
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-application";
+            deleteButton.textContent = "Delete Application";
+
+            deleteButton.addEventListener("click", async function () {
+
+                const confirmDelete = confirm(
+                    "Are you sure you want to delete this application?"
+                );
+
+                if (!confirmDelete) return;
+
+                try {
+
+                    const deleteResponse = await fetch(
+                        "http://localhost:5000/api/applications/" +
+                        application.application_id,
+                        {
+                            method: "DELETE"
+                        }
+                    );
+
+                    if (!deleteResponse.ok) {
+                        throw new Error("Delete failed");
+                    }
+
+                    card.remove();
+
+                    alert("Application deleted successfully!");
+
+                    if (applicationsList.children.length === 0) {
+                        applicationsList.textContent =
+                            "No applications submitted yet.";
+                    }
+
+                } catch (error) {
+
+                    alert("Unable to delete application.");
+
+                    console.error(error);
+
+                }
+
+            });
+
+            card.appendChild(deleteButton);
+            applicationsList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        applicationsList.textContent =
+            "Unable to load applications. Please try again.";
+
+        console.error(error);
+
+    }
+
+}
+
+loadApplications();
+
+
+    </script>
+
+</body>
+
+</html>

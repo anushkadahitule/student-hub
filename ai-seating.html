@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Exam Seating Arrangement - Student Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">Student Hub</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="internships.html">Internships</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.html">Resume</a>
+        </div>
+
+    </nav>
+
+
+    <!-- AI Seating Arrangement -->
+
+   
+      <section class="seating-section"></section>
+
+ <h2>AI Exam Seating Arrangement</h2>
+
+    <p>
+        Enter the examination details below to generate
+        an optimized seating arrangement.
+    </p>
+
+    <div class="seating-form">
+
+        <label for="studentCount">
+            Number of Students
+        </label>
+
+        <input
+            type="number"
+            id="studentCount"
+            placeholder="Example: 60"
+            min="1"
+        >
+
+        <label for="classroomCount">
+            Number of Classrooms
+        </label>
+
+        <input
+            type="number"
+            id="classroomCount"
+            placeholder="Example: 3"
+            min="1"
+        >
+
+        <label for="seatsPerClassroom">
+            Seats Per Classroom
+        </label>
+
+        <input
+            type="number"
+            id="seatsPerClassroom"
+            placeholder="Example: 25"
+            min="1"
+        >
+
+        <label for="startingRoll">
+            Starting Roll Number
+        </label>
+
+        <input
+            type="number"
+            id="startingRoll"
+            placeholder="Example: 101"
+            min="1"
+        >
+
+        <button
+            type="button"
+            id="generateSeating">
+            Generate Seating Arrangement
+        </button>
+
+    </div>
+
+    <div id="seatingResult"></div>
+
+</section>
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>Student Hub</h3>
+
+        <p>Learn. Build. Grow.</p>
+
+        <p class="copyright">
+            © 2026 Student Hub. All rights reserved.
+        </p>
+
+    </footer>
+
+
+   
+</body>
+
+</html>
