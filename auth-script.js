@@ -12,7 +12,7 @@ registerForm.addEventListener("submit", async function (event) {
     const password = document.getElementById("registerPassword").value;
 
     try {
-        const response = await fetch("http://localhost:5000/api/auth/register", {
+        const response = await fetch("https://student-hub-wmil.onrender.com/api/auth/register", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -42,7 +42,7 @@ loginForm.addEventListener("submit", async function (event) {
     const password = document.getElementById("loginPassword").value;
 
     try {
-        const response = await fetch("http://localhost:5000/api/auth/login", {
+        const response = await fetch("https://student-hub-wmil.onrender.com/api/auth/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

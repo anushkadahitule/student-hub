@@ -129,7 +129,7 @@ if (applicationForm) {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/applications",
+                "https://student-hub-wmil.onrender.com/api/applications",
                 {
                     method: "POST",
                     headers: {
@@ -182,7 +182,7 @@ async function loadInternships() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/internships"
+            "https://student-hub-wmil.onrender.com/api/internships"
         );
 
         if (!response.ok) {
@@ -764,7 +764,7 @@ if (saveSkillButton) {
 
         try {
 
-            const response = await fetch("http://localhost:5000/api/skills", {
+            const response = await fetch("https://student-hub-wmil.onrender.com/api/skills", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -809,7 +809,7 @@ async function loadSavedSkills() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/skills/" + userId
+            "https://student-hub-wmil.onrender.com/api/skills/" + userId
         );
 
         if (!response.ok) {
@@ -846,7 +846,7 @@ async function loadSavedSkills() {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/skills/" + skill.skill_id,
+                "https://student-hub-wmil.onrender.com/api/skills/" + skill.skill_id,
                 { method: "DELETE" }
             );
 
@@ -899,7 +899,7 @@ if (loadMySkillsButton) {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/skills/" + userId
+                "https://student-hub-wmil.onrender.com/api/skills/" + userId
             );
 
             if (!response.ok) {

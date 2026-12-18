@@ -65,7 +65,7 @@ async function loadApplications() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/applications"
+            "https://student-hub-wmil.onrender.com/api/applications"
         );
 
         if (!response.ok) {
@@ -134,7 +134,7 @@ async function loadApplications() {
                 try {
 
                     const deleteResponse = await fetch(
-                        "http://localhost:5000/api/applications/" +
+                        "https://student-hub-wmil.onrender.com/api/applications/" +
                         application.application_id,
                         {
                             method: "DELETE"

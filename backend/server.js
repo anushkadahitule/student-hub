@@ -20,7 +20,7 @@ app.get('/', (req, res) => {
     res.send('Welcome to Student Hub Backend!');
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`Student Hub server running on port ${PORT}`);

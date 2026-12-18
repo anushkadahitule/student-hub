@@ -1,15 +1,15 @@
+
 const express = require('express');
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const db = require('../config/database');
 
 const router = express.Router();
 
-// Student Registration API
+// Student Registration
 router.post('/register', async (req, res) => {
-
     const { name, email, password } = req.body;
 
-    // Check whether all fields are entered
     if (!name || !email || !password) {
         return res.status(400).json({
             message: 'Please fill all fields'
@@ -17,17 +17,14 @@ router.post('/register', async (req, res) => {
     }
 
     try {
-        // Hash the password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Save student details in MySQL
         const sql = `
             INSERT INTO users (name, email, password_hash)
             VALUES (?, ?, ?)
         `;
 
         db.query(sql, [name, email, hashedPassword], (err, result) => {
-
             if (err) {
                 if (err.code === 'ER_DUP_ENTRY') {
                     return res.status(409).json({
@@ -52,9 +49,9 @@ router.post('/register', async (req, res) => {
         });
     }
 });
-// Student Login API
-router.post('/login', async (req, res) => {
 
+// Student Login
+router.post('/login', (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
@@ -63,12 +60,10 @@ router.post('/login', async (req, res) => {
         });
     }
 
-    try {
-        // Find student using email
-        const sql = 'SELECT * FROM users WHERE email = ?';
-
-        db.query(sql, [email], async (err, results) => {
-
+    db.query(
+        'SELECT * FROM users WHERE email = ?',
+        [email],
+        async (err, results) => {
             if (err) {
                 return res.status(500).json({
                     message: 'Database error'
@@ -81,35 +76,47 @@ router.post('/login', async (req, res) => {
                 });
             }
 
-            const user = results[0];
+            try {
+                const user = results[0];
 
-            // Compare entered password with saved password hash
-            const isMatch = await bcrypt.compare(
-                password,
-                user.password_hash
-            );
+                const isMatch = await bcrypt.compare(
+                    password,
+                    user.password_hash
+                );
 
-            if (!isMatch) {
-                return res.status(401).json({
-                    message: 'Invalid email or password'
+                if (!isMatch) {
+                    return res.status(401).json({
+                        message: 'Invalid email or password'
+                    });
+                }
+
+                const token = jwt.sign(
+                    {
+                        user_id: user.user_id,
+                        role: user.role
+                    },
+                    process.env.JWT_SECRET,
+                    { expiresIn: '2h' }
+                );
+
+                res.json({
+                    message: 'Login successful!',
+                    token,
+                    user: {
+                        user_id: user.user_id,
+                        name: user.name,
+                        email: user.email,
+                        role: user.role
+                    }
+                });
+
+            } catch (error) {
+                res.status(500).json({
+                    message: 'Login failed'
                 });
             }
-
-            res.status(200).json({
-                message: 'Login successful!',
-                user: {
-                    user_id: user.user_id,
-                    name: user.name,
-                    email: user.email,
-                    role: user.role
-                }
-            });
-        });
-
-    } catch (error) {
-        res.status(500).json({
-            message: 'Something went wrong'
-        });
-    }
+        }
+    );
 });
+
 module.exports = router;
